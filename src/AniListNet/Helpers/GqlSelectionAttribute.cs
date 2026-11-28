@@ -1,4 +1,4 @@
-﻿namespace AniListNet.Helpers;
+namespace AniListNet.Helpers;
 
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field)]
 internal class GqlSelectionAttribute : Attribute

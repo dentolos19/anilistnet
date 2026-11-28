@@ -1,4 +1,4 @@
-﻿namespace AniListNet.Helpers;
+namespace AniListNet.Helpers;
 
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = true)]
 internal class GqlParameterAttribute : Attribute

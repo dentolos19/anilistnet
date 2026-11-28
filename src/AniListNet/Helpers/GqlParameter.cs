@@ -1,4 +1,4 @@
-﻿namespace AniListNet.Helpers;
+namespace AniListNet.Helpers;
 
 internal class GqlParameter
 {

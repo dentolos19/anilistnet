@@ -1,63 +1,68 @@
-<h1>
-  <img src="docs/icon.png" alt="Icon" height="30">
-  <span>AniList.NET</span>
-</h1>
+<img alt="AniList.NET" src="banner.png">
 
-[![NuGet Version](https://img.shields.io/nuget/v/AniListNet?logo=nuget)](https://nuget.org/packages/AniListNet)
-[![NuGet Downloads](https://img.shields.io/nuget/dt/AniListNet)](https://nuget.org/packages/AniListNet)
+---
 
-> [!warning]
-> This project is no longer being actively maintained. Occasional commits may only introduce repository structural changes. Use this library at your own risk.
+AniList.NET is a .NET library that wraps the [AniList](https://anilist.co) GraphQL API, so .NET developers can search, query, and update AniList data with typed methods instead of writing GraphQL by hand. It is published on NuGet as [`AniListNet`](https://nuget.org/packages/AniListNet) and targets .NET Standard 2.1.
 
-This project is designed to bring you a simpler way to access and interact with the AniList API. For more information
-about the API itself, visit the [AniList Docs](https://docs.anilist.co).
+The project is no longer actively maintained, and it does not implement the full API. For the API itself, see the [AniList Docs](https://docs.anilist.co).
 
-## ⚒️ Usage
+## Features
 
-Go check out [the wiki](https://github.com/dentolos19/AniListNet/wiki) to learn how to use this in your project!
+- **Authentication**: Sign in with an AniList access token through `TryAuthenticateAsync`.
+- **Search**: Find anime, manga, characters, staff, studios, and users, with filters.
+- **Media Details**: Get relations, characters, staff, studios, recommendations, reviews, schedules, and trends.
+- **People and Studios**: Get the media a character, staff member, or studio appeared in or worked on.
+- **Users**: Get followers, followings, entries, list collections, and favorites.
+- **Mutations**: Update user options, list entries, follows, favorites, reviews, and recommendations.
+- **Pagination and Rate Limits**: Page through results and observe rate limits through the `RateChanged` event.
 
-## ⚙️ Features
+## Tech Stack
 
-> **Note**: This library does not fully implement the API, so some features might be missing.
+- [.NET Standard 2.1](https://learn.microsoft.com/dotnet/standard/net-standard) for the library.
+- [Newtonsoft.Json](https://www.newtonsoft.com/json) for building queries and parsing responses.
+- [NUnit](https://nunit.org) with [DotNetEnv](https://github.com/tonerdo/dotnet-env) for the tests on .NET 8.
 
-- [x] Authenticate and login with AniList!
-- [x] Search for anime, manga, staff, studio and users! With filter support.
-- [x] Get intricate details about any anime or manga like relations, characters, staff, studios, and more!
-- [x] Get intricate details about any character or staff like which anime and manga they appeared in or worked on!
-- [x] Get user details like followers, entries, collections, and favorites!
-- [x] Update a user's followings, entries and favorites easily!
-
-### Roadmap
-
-> [!note]
-> This project is no longer being actively maintained.
-
-- [ ] ~~Improve tests (help wanted)~~
-- [ ] ~~Add query functions for notification data~~
-- [ ] ~~Add query/mutations functions for user activities~~
-- [ ] ~~Use same API naming conventions for object properties (target v2)~~
-- [ ] ~~Use generics instead of arrays (target v2)~~
-
-## 🧑‍💻 Contributing
-
-Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+## Getting Started
 
 ### Prerequisites
 
-- [.NET](https://dot.net) 8+
+- [.NET SDK](https://dot.net) 8 or newer, with the .NET 8 runtime for the tests
+- [Just](https://just.systems)
 
-### Installation
+### Setup
 
-1. Clone the repo: `git clone https://github.com/dentolos19/anilistnet.git`
-2. Get your API key, learn how by [clicking here](https://github.com/dentolos19/anilistnet/wiki/Tutorials#authenticating-with-anilist).
-3. Use the template `.env.template` and create a file named `.env` inside the project `AniListNet.Tests` and enter your key.
-4. Restore dependencies: `dotnet restore` (optional)
-5. Test the library: `dotnet test` or use the built-in tests runner in your IDE (recommended)
+1. Copy `src/AniListNet.Tests/.env.template` to `src/AniListNet.Tests/.env` and set `AUTH_TOKEN` to an AniList access token. See [Authenticating with AniList](https://github.com/dentolos19/AniListNet/wiki/Tutorials#authenticating-with-anilist).
 
-## 💖 Credits
+   ```sh
+   cp src/AniListNet.Tests/.env.template src/AniListNet.Tests/.env
+   ```
 
-- **Icon** from [AniList](https://anilist.co), edited by me.
+2. Run `just setup` to restore packages.
 
-## 📜 License
+   ```sh
+   just setup
+   ```
 
-Distributed under the MIT License. See [LICENSE](LICENSE) for more information.
+3. Run `just start` to run the tests against the live AniList API.
+
+   ```sh
+   just start
+   ```
+
+To use the library in a project, install the package.
+
+```sh
+dotnet add package AniListNet
+```
+
+## Documentation
+
+- [Wiki](https://github.com/dentolos19/AniListNet/wiki)
+- [Agent Instructions](AGENTS.md)
+- [Product Specifications](PRODUCT.md)
+- [Documentation Guidelines](docs/README.md)
+- [Publishing](docs/guides/publishing.md)
+
+## License
+
+Licensed under the [MIT License](LICENSE).

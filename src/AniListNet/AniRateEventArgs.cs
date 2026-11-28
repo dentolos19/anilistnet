@@ -1,4 +1,4 @@
-﻿namespace AniListNet;
+namespace AniListNet;
 
 public class AniRateEventArgs : EventArgs
 {

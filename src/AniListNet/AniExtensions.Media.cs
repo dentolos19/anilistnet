@@ -1,4 +1,4 @@
-﻿using AniListNet.Objects;
+using AniListNet.Objects;
 using AniListNet.Parameters;
 
 namespace AniListNet;
