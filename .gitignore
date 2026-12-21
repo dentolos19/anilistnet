@@ -8,6 +8,7 @@
 .vs/
 Desktop.ini
 Thumbs.db
+__pycache__/
 bin/
 obj/
 

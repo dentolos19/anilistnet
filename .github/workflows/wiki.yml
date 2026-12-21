@@ -1,4 +1,5 @@
 name: Wiki Documentation
+run-name: Wiki Documentation
 on:
   push:
     branches:
@@ -6,21 +7,26 @@ on:
     paths:
       - docs/wiki/**
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}
-  cancel-in-progress: true
 permissions:
-  contents: write
+  contents: read
+concurrency:
+  group: Wiki-${{ github.ref_name }}
+  cancel-in-progress: true
 jobs:
   deploy:
-    name: Deploy
+    name: Deploy Wiki
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - name: Checkout Source
-        uses: actions/checkout@v4
-
-      - name: Deploy to GitHub Wiki
-        uses: Andrew-Chen-Wang/github-wiki-action@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          strategy: init
+          persist-credentials: false
+
+      - name: Deploy Wiki
+        uses: Andrew-Chen-Wang/github-wiki-action@1bbb4280446f9630e8e21a18012cbacf3b0f992e # v5.0.6
+        with:
           path: docs/wiki
+          strategy: init
