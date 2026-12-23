@@ -1,0 +1,41 @@
+name: Quality Gate
+run-name: Quality Gate
+on:
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: Test-${{ github.event_name == 'pull_request' && github.ref_name || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  code:
+    name: Check Code
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.x
+
+      - name: Setup Just
+        uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+
+      - name: Install Dependencies
+        run: just install
+
+      # The recipe fixes what it can, so a changed file means unformatted code was pushed.
+      - name: Check Code
+        run: |
+          just check
+          git diff --exit-code
+
+      - name: Run Tests
+        run: just test

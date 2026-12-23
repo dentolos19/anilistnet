@@ -1,0 +1,9 @@
+# Gitleaks reads this beside its default rules.
+[extend]
+useDefault = true
+
+# The generic rule reads past an empty value, such as `KEY=""`, and reports the next variable's name.
+[[allowlists]]
+description = "Environment variable names"
+regexTarget = "secret"
+regexes = ['''^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+=?$''']

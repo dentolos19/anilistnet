@@ -10,6 +10,7 @@ AniList.NET is a .NET Standard 2.1 library, published to NuGet as `AniListNet`, 
 - `just build`: Build the library and tests.
 - `just check`: Format with `dotnet format`, then build.
 - `just test`: Run the offline tests in `tests/`.
+- `just secure`: Check for leaked secrets, vulnerable packages, and unsafe workflows and code. Needs Docker and uv.
 
 ## Stack
 
