@@ -20,33 +20,27 @@ The project is no longer actively maintained, and it does not implement the full
 
 - [.NET Standard 2.1](https://learn.microsoft.com/dotnet/standard/net-standard) for the library.
 - [Newtonsoft.Json](https://www.newtonsoft.com/json) for building queries and parsing responses.
-- [NUnit](https://nunit.org) with [DotNetEnv](https://github.com/tonerdo/dotnet-env) for the tests on .NET 8.
+- [xUnit](https://xunit.net) for the tests, which never call the live API.
 
 ## Getting Started
 
 ### Prerequisites
 
-- [.NET SDK](https://dot.net) 8 or newer, with the .NET 8 runtime for the tests
+- [.NET SDK](https://dot.net) 10 or newer
 - [Just](https://just.systems)
 
 ### Setup
 
-1. Copy `src/AniListNet.Tests/.env.template` to `src/AniListNet.Tests/.env` and set `AUTH_TOKEN` to an AniList access token. See [Authenticating with AniList](https://github.com/dentolos19/AniListNet/wiki/Tutorials#authenticating-with-anilist).
-
-   ```sh
-   cp src/AniListNet.Tests/.env.template src/AniListNet.Tests/.env
-   ```
-
-2. Run `just setup` to restore packages.
+1. Run `just setup` to restore packages.
 
    ```sh
    just setup
    ```
 
-3. Run `just start` to run the tests against the live AniList API.
+2. Run `just test` to run the tests.
 
    ```sh
-   just start
+   just test
    ```
 
 To use the library in a project, install the package.

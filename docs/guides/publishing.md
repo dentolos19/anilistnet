@@ -3,11 +3,11 @@
 Releases are published to [NuGet](https://nuget.org/packages/AniListNet) by hand.
 
 1. Update `Version` in [`AniListNet.csproj`](../../src/AniListNet/AniListNet.csproj).
-2. Run `just check` and `just start`.
-3. Pack the library in Release mode. The package includes `docs/icon.png` as its icon.
+2. Run `just check` and `just test`.
+3. Pack the library in Release mode, comparing its public API with the last published version. The package includes `docs/icon.png` as its icon.
 
    ```sh
-   dotnet pack src/AniListNet -c Release
+   dotnet pack src/AniListNet -c Release -p:EnablePackageValidation=true -p:PackageValidationBaselineVersion=<last-version>
    ```
 
 4. Push the package with a NuGet API key.

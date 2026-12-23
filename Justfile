@@ -10,11 +10,13 @@ setup: install
 install:
     dotnet restore
 
-start:
-    dotnet test
+start: test
 
 build:
     dotnet build
 
 check:
     dotnet format && dotnet build
+
+test:
+    dotnet test
