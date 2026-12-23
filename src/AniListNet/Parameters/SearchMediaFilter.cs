@@ -14,7 +14,11 @@ public class SearchMediaFilter
     public IDictionary<MediaFormat, bool> Format { get; set; } = new Dictionary<MediaFormat, bool>();
     public IDictionary<MediaStatus, bool> Status { get; set; } = new Dictionary<MediaStatus, bool>();
     public IDictionary<string, bool> Genres { get; set; } = new Dictionary<string, bool>();
+
+    [Obsolete("AniList expects the names of the tags and rejects IDs. Use TagNames instead.")]
     public IDictionary<int, bool> Tags { get; set; } = new Dictionary<int, bool>();
+
+    public IDictionary<string, bool> TagNames { get; set; } = new Dictionary<string, bool>();
     public MediaSort Sort { get; set; } = MediaSort.Relevance;
     public bool SortDescending { get; set; } = true;
 
@@ -62,7 +66,16 @@ public class SearchMediaFilter
                 parameters.Add(new GqlParameter("genre_not_in", excludedItems));
         }
 
-        if (Tags is { Count: > 0 })
+        if (TagNames is { Count: > 0 })
+        {
+            var (includedItems, excludedItems) = TagNames.SeparateByBooleans();
+            if (includedItems is { Length: > 0 })
+                parameters.Add(new GqlParameter("tag_in", includedItems));
+            if (excludedItems is { Length: > 0 })
+                parameters.Add(new GqlParameter("tag_not_in", excludedItems));
+        }
+#pragma warning disable CS0618
+        else if (Tags is { Count: > 0 })
         {
             var (includedItems, excludedItems) = Tags.SeparateByBooleans();
             if (includedItems is { Length: > 0 })
@@ -70,14 +83,9 @@ public class SearchMediaFilter
             if (excludedItems is { Length: > 0 })
                 parameters.Add(new GqlParameter("tag_not_in", excludedItems));
         }
+#pragma warning restore CS0618
 
-        parameters.Add(
-            new GqlParameter(
-                "sort",
-                $"${HelperUtilities.GetEnumMemberValue(Sort)}" +
-                (SortDescending && Sort != MediaSort.Relevance ? "_DESC" : string.Empty)
-            )
-        );
+        parameters.Add(new GqlParameter("sort", HelperUtilities.GetSortLiteral(Sort, SortDescending)));
         return parameters;
     }
 }

@@ -29,6 +29,10 @@ var filter = new SearchMediaFilter
         { "Action", true }, // by setting the value to true, it will filter to media containing it
         { "Fantasy", true },
         { "Romance", false } // by setting the value to false, it will filter to media not containing it
+    },
+    TagNames = new Dictionary<string, bool>
+    {
+        { "Pirates", true } // tags work the same way
     }
 };
 var results = await AniClient.SearchMediaAsync(filter);
@@ -44,3 +48,20 @@ var secondResults = await AniClient.SearchMediaAsync("One Piece", new AniPaginat
 ```
 
 > **Note**: When paginating results, we recommend that you don't change any properties such as the query or the amount of requested items.
+
+## Handling Rate Limits
+
+AniList limits how many requests you can send per minute. When you exceed the limit, the request throws an `AniException` that says how long to wait.
+
+```cs
+try
+{
+    var results = await AniClient.SearchMediaAsync("One Piece");
+}
+catch (AniException exception) when (exception.StatusCode == HttpStatusCode.TooManyRequests)
+{
+    await Task.Delay(exception.RetryAfter ?? TimeSpan.FromMinutes(1)); // wait before sending another request
+}
+```
+
+> **Note**: Reuse one `AniClient` instead of creating one for each request.

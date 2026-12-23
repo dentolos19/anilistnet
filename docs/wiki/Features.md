@@ -17,24 +17,26 @@
   - [x] `GetUserAsync`
 - [x] Has specific data query functions
   - [x] `GetCharacterMediaAsync`
-  - [x] `GetStaffMediaAsync`
   - [x] `GetStaffProductionMediaAsync`
   - [x] `GetStaffVoicedMediaAsync`
   - [x] `GetStaffVoicedCharactersAsync`
   - [x] `GetStudioMediaAsync`
 - [x] Has media-specific data query functions
+  - [x] `GetMediaTagsAsync`
   - [x] `GetMediaRelationsAsync`
   - [x] `GetMediaCharactersAsync`
   - [x] `GetMediaStaffAsync`
   - [x] `GetMediaStudiosAsync`
   - [x] `GetMediaRecommendationsAsync`
   - [x] `GetMediaReviewsAsync`
+  - [x] `GetMediaEntryAsync`: gets the authenticated user's entry
 - [x] Has user-specific data query functions
   - [x] `GetUserFollowersAsync`
   - [x] `GetUserFollowingsAsync`
   - [x] `GetUserEntriesAsync`
   - [x] `GetUserEntryCollectionAsync`
   - [x] `GetUserListCollectionAsync`: similar to `GetUserEntryCollectionAsync`, but comes without its media entries
+  - [x] `GetUserMediaReviewsAsync`
   - [x] `GetUserAnimeFavoritesAsync`
   - [x] `GetUserMangaFavoritesAsync`
   - [x] `GetUserCharacterFavoritesAsync`
@@ -45,7 +47,11 @@
   - [x] `GetAuthenticatedUserAsync`
   - [x] `UpdateUserOptionsAsync`
   - [x] `SaveMediaEntryAsync`
-  - [x] `DeleteMediaEntryAsync`
+  - [x] `DeleteMediaEntryAsync`: takes the ID of the entry, not of the media
+  - [x] `SaveMediaReviewAsync`
+  - [x] `DeleteMediaReviewAsync`
+  - [x] `RateMediaReviewAsync`
+  - [x] `SaveMediaRecommendationAsync`
   - [x] `ToggleFollowUserAsync`
   - [x] `ToggleMediaFavoriteAsync`
   - [x] `ToggleCharacterFavoriteAsync`

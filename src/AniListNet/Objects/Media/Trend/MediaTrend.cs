@@ -4,7 +4,9 @@ namespace AniListNet.Objects;
 
 public class MediaTrend
 {
-    [GqlSelection("date")] public readonly int _date;
+    [GqlSelection("date")]
+    [Obsolete("Use Date instead.")]
+    public readonly int _date;
 
     /// <summary>
     /// The ID of the tag.
@@ -15,7 +17,9 @@ public class MediaTrend
     /// <summary>
     /// The day the data was recorded.
     /// </summary>
+#pragma warning disable CS0618
     public DateTime Date => DateTimeOffset.FromUnixTimeSeconds(_date).DateTime;
+#pragma warning restore CS0618
 
     /// <summary>
     /// The amount of media activity on the day.

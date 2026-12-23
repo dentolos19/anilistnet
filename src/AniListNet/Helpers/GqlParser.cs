@@ -1,6 +1,6 @@
 using System.Collections;
+using System.Globalization;
 using System.Reflection;
-using System.Runtime.Serialization;
 using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -9,7 +9,11 @@ namespace AniListNet.Helpers;
 
 internal static class GqlParser
 {
-    private static readonly JsonSerializer JsonSerializer = new() { ContractResolver = new GqlObjectResolver() };
+    private static readonly JsonSerializer JsonSerializer = new()
+    {
+        ContractResolver = new GqlObjectResolver(),
+        NullValueHandling = NullValueHandling.Ignore // Most fields are nullable, but many properties are not
+    };
 
     public static IList<GqlSelection> ParseToSelections<TObject>()
     {
@@ -34,7 +38,8 @@ internal static class GqlParser
             var subSelections = ParseToSelections(variable.MemberType switch
             {
                 MemberTypes.Field => ((FieldInfo)variable).FieldType,
-                MemberTypes.Property => ((PropertyInfo)variable).PropertyType
+                MemberTypes.Property => ((PropertyInfo)variable).PropertyType,
+                _ => throw new NotSupportedException()
             });
             var parameters = variable.GetCustomAttributes<GqlParameterAttribute>()
                 .Select(attribute => new GqlParameter(attribute));
@@ -65,16 +70,26 @@ internal static class GqlParser
         return stringBuilder.ToString();
     }
 
-    public static TObject? ParseFromJson<TObject>(JToken token)
+    /// <summary>
+    /// Returns the response body as JSON, or null when it is not a JSON object, such as an error page from a proxy.
+    /// </summary>
+    public static JObject? ParseResponse(string text)
     {
-        return token.ToObject<TObject>(JsonSerializer);
+        // Keep text that looks like a date as it is.
+        using var reader = new JsonTextReader(new StringReader(text)) { DateParseHandling = DateParseHandling.None };
+        try
+        {
+            return JObject.Load(reader);
+        }
+        catch (JsonReaderException)
+        {
+            return null;
+        }
     }
 
-    private static string GetEnumMemberValue(Enum @enum)
+    public static TObject ParseFromJson<TObject>(JToken? token)
     {
-        var field = @enum.GetType().GetField(@enum.ToString());
-        var attribute = field?.GetCustomAttribute<EnumMemberAttribute>();
-        return attribute?.Value ?? @enum.ToString();
+        return token is null || token.Type == JTokenType.Null ? default! : token.ToObject<TObject>(JsonSerializer)!;
     }
 
     private static string BuildSelections(IEnumerable<GqlSelection> selections)
@@ -97,55 +112,22 @@ internal static class GqlParser
 
     private static string BuildParameters(IEnumerable<GqlParameter> parameters)
     {
-        var stringBuilder = new StringBuilder();
-        foreach (var parameter in parameters)
-            stringBuilder.Append((stringBuilder.Length > 1 ? "," : string.Empty) + parameter.Name + ":" +
-                                 ParseObjectString(parameter.Value));
-        return stringBuilder.ToString();
+        return string.Join(",", parameters.Select(parameter => $"{parameter.Name}:{BuildValue(parameter.Value)}"));
     }
 
-    private static string ParseObjectString(object? value)
+    private static string BuildValue(object? value)
     {
         return value switch
         {
             null => "null",
-            string @string => ((Func<string>)(() =>
-            {
-                if (@string.Contains("\n"))
-                    return $"\"\"\"{@string}\"\"\"";
-                return @string.StartsWith('$') ? @string.TrimStart('$') : $"\"{@string}\"";
-            }))(),
-            bool @bool => @bool ? "true" : "false",
-            Enum @enum => GetEnumMemberValue(@enum),
-            IEnumerable<GqlParameter> parameters => ((Func<string>)(() =>
-            {
-                var stringBuilder = new StringBuilder();
-                stringBuilder.Append('{');
-                foreach (var parameter in parameters)
-                {
-                    stringBuilder.Append(stringBuilder.Length > 1 ? "," : string.Empty);
-                    stringBuilder.Append(parameter.Name);
-                    stringBuilder.Append(":");
-                    stringBuilder.Append(ParseObjectString(parameter.Value));
-                }
-
-                stringBuilder.Append('}');
-                return stringBuilder.ToString();
-            }))(),
-            IEnumerable enumerable => ((Func<string>)(() =>
-            {
-                var stringBuilder = new StringBuilder();
-                stringBuilder.Append('[');
-                foreach (var item in enumerable)
-                {
-                    stringBuilder.Append(stringBuilder.Length > 1 ? "," : string.Empty);
-                    stringBuilder.Append(ParseObjectString(item));
-                }
-
-                stringBuilder.Append(']');
-                return stringBuilder.ToString();
-            }))(),
-            _ => value.ToString()
+            GqlLiteral literal => literal.Value,
+            string text => JsonConvert.ToString(text), // GraphQL strings use the same escapes as JSON
+            bool boolean => boolean ? "true" : "false",
+            Enum member => HelperUtilities.GetEnumMemberValue(member),
+            IEnumerable<GqlParameter> parameters => $"{{{BuildParameters(parameters)}}}",
+            IEnumerable items => $"[{string.Join(",", items.Cast<object?>().Select(BuildValue))}]",
+            IFormattable number => number.ToString(null, CultureInfo.InvariantCulture),
+            _ => throw new ArgumentException($"Unsupported value type {value.GetType()}.", nameof(value))
         };
     }
 }

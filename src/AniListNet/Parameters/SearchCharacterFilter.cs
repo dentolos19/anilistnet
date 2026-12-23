@@ -17,13 +17,7 @@ public class SearchCharacterFilter
             parameters.Add(new GqlParameter("isBirthday", IsBirthday));
         if (!string.IsNullOrEmpty(Query))
             parameters.Add(new GqlParameter("search", Query));
-        parameters.Add(
-            new GqlParameter(
-                "sort",
-                $"${HelperUtilities.GetEnumMemberValue(Sort)}" +
-                (SortDescending && Sort != CharacterSort.Relevance ? "_DESC" : string.Empty)
-            )
-        );
+        parameters.Add(new GqlParameter("sort", HelperUtilities.GetSortLiteral(Sort, SortDescending)));
         return parameters;
     }
 }

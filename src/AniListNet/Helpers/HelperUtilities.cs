@@ -11,4 +11,11 @@ internal static class HelperUtilities
         var attribute = field?.GetCustomAttribute<EnumMemberAttribute>();
         return attribute?.Value ?? @enum.ToString();
     }
+
+    public static GqlLiteral GetSortLiteral(Enum sort, bool descending)
+    {
+        // Sorting by search match has no descending variant.
+        var value = GetEnumMemberValue(sort);
+        return new GqlLiteral(descending && value != "SEARCH_MATCH" ? value + "_DESC" : value);
+    }
 }

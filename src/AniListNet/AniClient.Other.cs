@@ -9,8 +9,15 @@ public partial class AniClient
     /// <summary>
     /// Gets the media that the character was part of.
     /// </summary>
-    public async Task<AniPagination<MediaCharacterEdge>> GetCharacterMediaAsync(int characterId,
+    public Task<AniPagination<MediaCharacterEdge>> GetCharacterMediaAsync(int characterId,
         GetMediaFilter? filter = null, AniPaginationOptions? paginationOptions = null)
+    {
+        return GetCharacterMediaAsync(characterId, filter, paginationOptions, CancellationToken.None);
+    }
+
+    /// <inheritdoc cref="GetCharacterMediaAsync(int, GetMediaFilter, AniPaginationOptions)"/>
+    public async Task<AniPagination<MediaCharacterEdge>> GetCharacterMediaAsync(int characterId,
+        GetMediaFilter? filter, AniPaginationOptions? paginationOptions, CancellationToken cancellationToken)
     {
         filter ??= new GetMediaFilter();
         paginationOptions ??= new AniPaginationOptions();
@@ -30,18 +37,22 @@ public partial class AniClient
             {
                 new("id", characterId)
             });
-        var response = await PostRequestAsync(selections);
-        return new AniPagination<MediaCharacterEdge>(
-            GqlParser.ParseFromJson<PageInfo>(response["Character"]["media"]["pageInfo"]),
-            GqlParser.ParseFromJson<MediaCharacterEdge[]>(response["Character"]["media"]["edges"])
-        );
+        var response = await PostRequestAsync(selections, cancellationToken);
+        return ParsePagination<MediaCharacterEdge>(response["Character"]!["media"], "edges");
     }
 
     /// <summary>
     /// Gets the media that the staff was involved in.
     /// </summary>
-    public async Task<AniPagination<MediaStaffEdge>> GetStaffProductionMediaAsync(int staffId,
+    public Task<AniPagination<MediaStaffEdge>> GetStaffProductionMediaAsync(int staffId,
         GetMediaFilter? filter = null, AniPaginationOptions? paginationOptions = null)
+    {
+        return GetStaffProductionMediaAsync(staffId, filter, paginationOptions, CancellationToken.None);
+    }
+
+    /// <inheritdoc cref="GetStaffProductionMediaAsync(int, GetMediaFilter, AniPaginationOptions)"/>
+    public async Task<AniPagination<MediaStaffEdge>> GetStaffProductionMediaAsync(int staffId, GetMediaFilter? filter,
+        AniPaginationOptions? paginationOptions, CancellationToken cancellationToken)
     {
         filter ??= new GetMediaFilter();
         paginationOptions ??= new AniPaginationOptions();
@@ -56,18 +67,23 @@ public partial class AniClient
         {
             new("id", staffId)
         });
-        var response = await PostRequestAsync(selections);
-        return new AniPagination<MediaStaffEdge>(
-            GqlParser.ParseFromJson<PageInfo>(response["Staff"]["staffMedia"]["pageInfo"]),
-            GqlParser.ParseFromJson<MediaStaffEdge[]>(response["Staff"]["staffMedia"]["edges"])
-        );
+        var response = await PostRequestAsync(selections, cancellationToken);
+        return ParsePagination<MediaStaffEdge>(response["Staff"]!["staffMedia"], "edges");
     }
 
     /// <summary>
     /// Gets the media that the staff voiced in.
+    /// AniList cannot filter this by <see cref="GetMediaFilter.Type"/> and rejects the request when it is set.
     /// </summary>
-    public async Task<AniPagination<MediaStaffEdge>> GetStaffVoicedMediaAsync(int staffId,
+    public Task<AniPagination<MediaStaffEdge>> GetStaffVoicedMediaAsync(int staffId,
         GetMediaFilter? filter = null, AniPaginationOptions? paginationOptions = null)
+    {
+        return GetStaffVoicedMediaAsync(staffId, filter, paginationOptions, CancellationToken.None);
+    }
+
+    /// <inheritdoc cref="GetStaffVoicedMediaAsync(int, GetMediaFilter, AniPaginationOptions)"/>
+    public async Task<AniPagination<MediaStaffEdge>> GetStaffVoicedMediaAsync(int staffId, GetMediaFilter? filter,
+        AniPaginationOptions? paginationOptions, CancellationToken cancellationToken)
     {
         filter ??= new GetMediaFilter();
         paginationOptions ??= new AniPaginationOptions();
@@ -82,18 +98,22 @@ public partial class AniClient
         {
             new("id", staffId)
         });
-        var response = await PostRequestAsync(selections);
-        return new AniPagination<MediaStaffEdge>(
-            GqlParser.ParseFromJson<PageInfo>(response["Staff"]["characterMedia"]["pageInfo"]),
-            GqlParser.ParseFromJson<MediaStaffEdge[]>(response["Staff"]["characterMedia"]["edges"])
-        );
+        var response = await PostRequestAsync(selections, cancellationToken);
+        return ParsePagination<MediaStaffEdge>(response["Staff"]!["characterMedia"], "edges");
     }
 
     /// <summary>
     /// Gets the characters that the staff voiced for.
     /// </summary>
-    public async Task<AniPagination<CharacterEdge>> GetStaffVoicedCharactersAsync(int staffId,
+    public Task<AniPagination<CharacterEdge>> GetStaffVoicedCharactersAsync(int staffId,
         CharacterSort sort = CharacterSort.Relevance, AniPaginationOptions? paginationOptions = null)
+    {
+        return GetStaffVoicedCharactersAsync(staffId, sort, paginationOptions, CancellationToken.None);
+    }
+
+    /// <inheritdoc cref="GetStaffVoicedCharactersAsync(int, CharacterSort, AniPaginationOptions)"/>
+    public async Task<AniPagination<CharacterEdge>> GetStaffVoicedCharactersAsync(int staffId, CharacterSort sort,
+        AniPaginationOptions? paginationOptions, CancellationToken cancellationToken)
     {
         paginationOptions ??= new AniPaginationOptions();
         var selections = new GqlSelection("Staff", new GqlSelection[]
@@ -110,18 +130,23 @@ public partial class AniClient
         {
             new("id", staffId)
         });
-        var response = await PostRequestAsync(selections);
-        return new AniPagination<CharacterEdge>(
-            GqlParser.ParseFromJson<PageInfo>(response["Staff"]["characters"]["pageInfo"]),
-            GqlParser.ParseFromJson<CharacterEdge[]>(response["Staff"]["characters"]["edges"])
-        );
+        var response = await PostRequestAsync(selections, cancellationToken);
+        return ParsePagination<CharacterEdge>(response["Staff"]!["characters"], "edges");
     }
 
     /// <summary>
     /// Gets the media that the studio produced.
+    /// AniList cannot filter this by <see cref="GetMediaFilter.Type"/> and rejects the request when it is set.
     /// </summary>
-    public async Task<AniPagination<MediaStudioEdge>> GetStudioMediaAsync(int studioId, GetMediaFilter? filter = null,
+    public Task<AniPagination<MediaStudioEdge>> GetStudioMediaAsync(int studioId, GetMediaFilter? filter = null,
         AniPaginationOptions? paginationOptions = null)
+    {
+        return GetStudioMediaAsync(studioId, filter, paginationOptions, CancellationToken.None);
+    }
+
+    /// <inheritdoc cref="GetStudioMediaAsync(int, GetMediaFilter, AniPaginationOptions)"/>
+    public async Task<AniPagination<MediaStudioEdge>> GetStudioMediaAsync(int studioId, GetMediaFilter? filter,
+        AniPaginationOptions? paginationOptions, CancellationToken cancellationToken)
     {
         filter ??= new GetMediaFilter();
         paginationOptions ??= new AniPaginationOptions();
@@ -136,10 +161,7 @@ public partial class AniClient
         {
             new("id", studioId)
         });
-        var response = await PostRequestAsync(selections);
-        return new AniPagination<MediaStudioEdge>(
-            GqlParser.ParseFromJson<PageInfo>(response["Studio"]["media"]["pageInfo"]),
-            GqlParser.ParseFromJson<MediaStudioEdge[]>(response["Studio"]["media"]["edges"])
-        );
+        var response = await PostRequestAsync(selections, cancellationToken);
+        return ParsePagination<MediaStudioEdge>(response["Studio"]!["media"], "edges");
     }
 }

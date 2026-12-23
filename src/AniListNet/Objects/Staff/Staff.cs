@@ -73,7 +73,7 @@ public class Staff
     /// The person's age in years.
     /// </summary>
     [GqlSelection("age")]
-    public int? Age { get; private set; } // TODO: Check if age is non-nullable
+    public int? Age { get; private set; }
 
     /// <summary>
     /// [startYear, endYear] (If the 2nd value is not present staff is still active)

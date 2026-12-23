@@ -11,7 +11,7 @@ public static partial class AniExtensions
         AniClient? client = null
     )
     {
-        client ??= new AniClient();
+        client ??= DefaultClient;
         return client.GetUserFollowersAsync(user.Id, pagination);
     }
 
@@ -22,7 +22,7 @@ public static partial class AniExtensions
         AniClient? client = null
     )
     {
-        client ??= new AniClient();
+        client ??= DefaultClient;
         return client.GetUserFollowingsAsync(user.Id, pagination);
     }
 
@@ -33,7 +33,7 @@ public static partial class AniExtensions
         AniClient? client = null
     )
     {
-        client ??= new AniClient();
+        client ??= DefaultClient;
         return client.GetUserAnimeFavoritesAsync(user.Id, pagination);
     }
 
@@ -44,7 +44,7 @@ public static partial class AniExtensions
         AniClient? client = null
     )
     {
-        client ??= new AniClient();
+        client ??= DefaultClient;
         return client.GetUserMangaFavoritesAsync(user.Id, pagination);
     }
 
@@ -55,7 +55,7 @@ public static partial class AniExtensions
         AniClient? client = null
     )
     {
-        client ??= new AniClient();
+        client ??= DefaultClient;
         return client.GetUserCharacterFavoritesAsync(user.Id, pagination);
     }
 
@@ -66,7 +66,7 @@ public static partial class AniExtensions
         AniClient? client = null
     )
     {
-        client ??= new AniClient();
+        client ??= DefaultClient;
         return client.GetUserStaffFavoritesAsync(user.Id, pagination);
     }
 
@@ -77,7 +77,7 @@ public static partial class AniExtensions
         AniClient? client = null
     )
     {
-        client ??= new AniClient();
+        client ??= DefaultClient;
         return client.GetUserStudioFavoritesAsync(user.Id, pagination);
     }
 }

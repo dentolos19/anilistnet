@@ -53,10 +53,10 @@ public class MediaEntry
     /// <summary>
     /// The max possible progress of the anime or manga.
     /// </summary>
-    public int? MaxProgress => Media.Episodes ?? Media.Chapters;
+    public int? MaxProgress => Media?.Episodes ?? Media?.Chapters;
 
     /// <summary>
     /// The max possible volume progress of the manga.
     /// </summary>
-    public int? MaxVolumeProgress => Media.Volumes;
+    public int? MaxVolumeProgress => Media?.Volumes;
 }

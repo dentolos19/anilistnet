@@ -4,7 +4,7 @@ namespace AniListNet.Objects;
 
 public class MediaEntrySub
 {
-    [GqlSelection("media")] private readonly Media _media;
+    [GqlSelection("media")] private readonly Media? _media;
 
     /// <summary>
     /// The ID of the list entry.
@@ -51,14 +51,14 @@ public class MediaEntrySub
     /// <summary>
     /// The max possible progress of the anime or manga.
     /// </summary>
-    public int? MaxProgress => _media.Episodes ?? _media.Chapters;
+    public int? MaxProgress => _media?.Episodes ?? _media?.Chapters;
 
     /* below are properties that are not part of the API */
 
     /// <summary>
     /// The max possible volume progress of the manga.
     /// </summary>
-    public int? MaxVolumeProgress => _media.Volumes;
+    public int? MaxVolumeProgress => _media?.Volumes;
 
     private class Media
     {

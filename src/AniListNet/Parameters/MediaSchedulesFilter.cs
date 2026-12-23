@@ -24,8 +24,7 @@ public class MediaSchedulesFilter
             parameters.Add(new GqlParameter("airingAt_lesser",
                 new DateTimeOffset(EndedBeforeDate.Value).ToUnixTimeSeconds()));
         parameters.Add(new GqlParameter("notYetAired", NotYetAired));
-        parameters.Add(new GqlParameter("sort",
-            $"${HelperUtilities.GetEnumMemberValue(Sort)}" + (SortDescending ? "_DESC" : string.Empty)));
+        parameters.Add(new GqlParameter("sort", HelperUtilities.GetSortLiteral(Sort, SortDescending)));
         return parameters;
     }
 }

@@ -13,7 +13,7 @@ public class MediaReviewFilter
     {
         var parameters = new List<GqlParameter>
         {
-            new("sort", $"${HelperUtilities.GetEnumMemberValue(Sort)}" + (SortDescending ? "_DESC" : string.Empty))
+            new("sort", HelperUtilities.GetSortLiteral(Sort, SortDescending))
         };
         if (Type.HasValue)
             parameters.Add(new GqlParameter("mediaType", Type.Value));
