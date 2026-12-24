@@ -2,7 +2,7 @@
 
 ## Reporting a Vulnerability
 
-Email [contact@dennise.me](mailto:contact@dennise.me) with "Security" in the subject. Do not open an issue or pull request until the problem is fixed.
+Email [dennise@dennise.me](mailto:dennise@dennise.me) with "Security" in the subject. Do not open an issue or pull request until the problem is fixed.
 
 Include:
 
